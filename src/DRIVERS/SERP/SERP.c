@@ -1,18 +1,55 @@
-/* 
- * File:   SERP.c
- * Author: Esme Sudria
+/**
+ ***********************************************************************************************************************
+ * Company: Esme Sudria
+ * Project: Projet Esme
+ *
+ ***********************************************************************************************************************
+ * @file      SERP.c
+ *
+ * @author    Thomas BOUBENNEC
+ * @date      Wednesday, November 21, 2025.
+ *
+ * @version   0.0.0
+ *
+ * @brief     Main application
+ * @details   Handle the current state of the application
+ *
+ * @remark    Coding Language: C
+ *
+ * @copyright Copyright (c) 2024 This software is used for education proposal
+ *
+ ***********************************************************************************************************************
  */
 
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
 #include "SERP.h"
 #include "EUSART.h" // Inclusion du driver Hardware
 
-/* MACROS */
+/**********************************************************************************************************************/
+/* CONSTANTS, MACROS                                                                                                  */
+/**********************************************************************************************************************/
 // Timeout pour l'envoi d'un caractère (en ms). 
 // 10ms est largement suffisant pour 1 octet à 115200 bauds.
 #define SERP_TX_TIMEOUT_MS  10U 
 
-/* FONCTIONS PRIVEES */
+/**********************************************************************************************************************/
+/* PRIVATE FUNCTIONS PROTOTYPES                                                                                       */
+/**********************************************************************************************************************/
+/**
+ * @brief Wrapper pour adapter la fonction EUSART existante
+ * @param u8Byte: L'octet à envoyer
+ */
+static void SERP_vidWriteByte(uint8_t u8Byte);
 
+/**
+ * @brief Envoie un octet en gérant le caractère d'échappement (Escaping)
+ */
+static void SERP_vidSendSafeByte(uint8_t u8Byte);
+/**********************************************************************************************************************/
+/* PRIVATE FUNCTION DEFINITIONS                                                                                       */
+/**********************************************************************************************************************/
 /**
  * @brief Wrapper pour adapter la fonction EUSART existante
  * @param u8Byte: L'octet à envoyer
@@ -41,7 +78,9 @@ static void SERP_vidSendSafeByte(uint8_t u8Byte)
     SERP_vidWriteByte(u8Byte);
 }
 
-/* FONCTIONS PUBLIQUES */
+/**********************************************************************************************************************/
+/* PUBLIC FUNCTION DEFINITIONS                                                                                        */
+/**********************************************************************************************************************/
 
 void SERP_vidInitialize(void)
 {

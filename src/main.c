@@ -1,33 +1,86 @@
 /**
+ ***********************************************************************************************************************
+ * Company: Esme Sudria
+ * Project: Projet Esme
+ *
+ ***********************************************************************************************************************
  * @file      main.c
- * @brief     Main program
+ *
+ * @author    Jean DEBAINS
+ * @date      14/06/2023
+ *
+ * @version   0.0.0
+ *
+ * @brief     Main program entry point
+ *
+ * @remark    Coding Language: C
+ *
+ * @copyright Copyright (c) 2024 This software is used for education proposal
+ *
+ ***********************************************************************************************************************
  */
 
+
+
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
 #include <stdio.h>
 #include "Common.h"
+
+
+/*********************************/
+/* HARDWARE INCLUDES             */
+/*********************************/
 #include "ISR.h"
 #include "CLOCK.h"
-#include "ADC.h"       // Driver Hardware
+#include "ADC.h"
 #include "TIMER.h"
 #include "EUSART.h"
 #include "I2CM.h"
-#include "GPIO.h"
-#include "LCD.h"
-#include "MCP9700.h"   // Driver Capteur
-#include "AppManager.h"
-#include "SERP.h"
 
+// Add the required includes for the hardware modules here...
+
+#include "GPIO.h"
+/*********************************/
+/* DRIVER INCLUDES               */
+/*********************************/
+#include "LCD.h"
+
+// Add the required includes for the driver modules here...
+
+#include "MCP9700.h"   // Driver Capteur
+#include "SERP.h"
+/*********************************/
+/* APPLICATION INCLUDES          */
+/*********************************/
+// Add the required includes for the application modules here...
+
+#include "AppManager.h"
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
+
+
+/**********************************************************************************************************************/
+/* START FUNCTION                                                                                                     */
+/**********************************************************************************************************************/
 void main(void)
 {
+  // WDT operating mode ? WDT Disabled:
   #pragma config WDTE = OFF
+  // Low-voltage programming enabled:
   #pragma config LVP = ON
-
+  // Enable the Global Interrupts
   ISR_GlobalInterruptEnable();
+  // Enable the Peripheral Interrupts:
   ISR_PeripheralInterruptEnable();
-
+  // Begin of the Init:
   CMN_vidInitialize();
 
-  /* HARDWARE */
+  /*********************************/
+  /* HARDWARE INITIALIZATIONS      */
+  /*********************************/
   CLOCK_vidInitialize();
   EUSART_vidInitialize();
   
@@ -38,17 +91,22 @@ void main(void)
   I2CM_vidInitalize();
   GPIO_initialize();
 
-  /* DRIVERS */
+  /*********************************/
+  /* DRIVER INITIALIZATIONS        */
+  /*********************************/
   LCD_vidInitialize();
   MCP9700_Init();
   SERP_vidInitialize();
 
-  /* APP */
-  GPIO_registerBtnCallback(AppManager_btnAppCallBack);
+  /*********************************/
+  /* APPLICATION INITIALIZATIONS   */
+  /*********************************/
+  // Add your initialization function here for the application modules...
+  //GPIO_registerBtnCallback(AppManager_btnAppCallBack);
   
   CMN_vidEndInit();
   
-  // Boucle infinie
+  // Main program loop
   AppManager_run();
   
   CMN_abortAll();

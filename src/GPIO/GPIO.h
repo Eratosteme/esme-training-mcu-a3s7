@@ -19,13 +19,23 @@
 extern "C" {
 #endif
 
-/* INCLUDE FILES */
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
+
     
  
-/* CONSTANTS MACROS */
+/**********************************************************************************************************************/
+/* CONSTANTS, MACROS                                                                                                  */
+/**********************************************************************************************************************/
 #define GPIO_MA_MACRO
     
-/* TYPES */
+/**********************************************************************************************************************/
+/* TYPES                                                                                                              */
+/**********************************************************************************************************************/
+/**
+ * @brief Enumeration used to list return status of the function in GPIO module
+*/
 typedef enum GPIO_status
 {
   GPIO_OK = 0, // Tous va bien
@@ -35,12 +45,41 @@ typedef enum GPIO_status
   GPIO_CALLBACK_REGISTER_ERROR,
 }GPIO_status;
 
+/*--------------------------------------------------------------------------------------------------------------------*/
+/**
+ * @brief Placeholder type for the callback
+*/
 typedef void (*GPIO_btnAppCallBackType)(void);
 
-/* PUBLIC FUNCTION PROTOTYPES */
+/**********************************************************************************************************************/
+/* PUBLIC FUNCTION PROTOTYPES                                                                                         */
+/**********************************************************************************************************************/
+/*--------------------------------------------------------------------------------------------------------------------*/
+/**
+ * @brief function to initialize the GPIO Module
+ * @return Return GPIO_status GPIO_OK if execution is successful
+ */
 GPIO_status GPIO_initialize(void);
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+/**
+ * @brief function to set the led pin HIGH
+ * @return Return GPIO_status GPIO_OK if execution is successful
+ */
 GPIO_status GPIO_setGpioHigh(void);
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+/**
+ * @brief function to set the led pin LOW
+ * @return Return GPIO_status GPIO_OK if execution is successful
+ */
 GPIO_status GPIO_setGpioLow(void);
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+/**
+ * @brief function register the callback of the button
+ * @return Return GPIO_status GPIO_OK if execution is successful
+ */
 GPIO_status GPIO_registerBtnCallback(GPIO_btnAppCallBackType callback);
 
 #ifdef	__cplusplus

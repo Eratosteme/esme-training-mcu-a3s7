@@ -1,10 +1,32 @@
-/* 
- * File:   MCP9700.h
- * Author: Esme Sudria
+/**
+ ***********************************************************************************************************************
+ * Company: Esme Sudria
+ * Project: Projet Esme
+ *
+ ***********************************************************************************************************************
+ * @file      MCP9700.h
+ *
+ * @author    Marceau PERRIN
+ * @date      Wednesday, November 21, 2025.
+ *
+ * @version   0.0.0
+ *
+ * @brief     Main application
+ * @details   Handle the current state of the application
+ *
+ * @remark    Coding Language: C
+ *
+ * @copyright Copyright (c) 2024 This software is used for education proposal
+ *
+ ***********************************************************************************************************************
  */
 
 #ifndef MCP9700_H
 #define	MCP9700_H
+
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
 
 #include <stdint.h>
 
@@ -12,18 +34,35 @@
 extern "C" {
 #endif
 
-/* CONFIGURATION */
-// Tension de référence ADC (généralement 3300mV ou 5000mV sur votre carte)
+/**********************************************************************************************************************/
+/* CONSTANTS, MACROS                                                                                                  */
+/**********************************************************************************************************************/
+/**
+ * @brief voltage band available for the sensor (5000-2600)
+ */
 #define MCP9700_VREF_MV         3300U   
 
-// Résolution ADC du PIC18F47Q10 (10 bits)
+/**
+ * @brief resolution of the ADC
+ */
 #define MCP9700_ADC_RESOLUTION  1024U   
 
-/* CARACTERISTIQUES CAPTEUR */
+/**
+ * @brief resolution of the ADC
+ */
 #define MCP9700_OFFSET_MV       500U    // 500mV à 0°C
-// Pente : 10mV par °C
+    
+/**
+ * @brief error 
+ */
+#define MCP9700_ERROR       -9999    // 500mV à 0°C
 
-/* PROTOTYPES */
+/**********************************************************************************************************************/
+/* PUBLIC FUNCTION PROTOTYPES                                                                                         */
+/**********************************************************************************************************************/
+/**
+ * @brief initialize the MCP9700 module
+ */
 void MCP9700_Init(void);
 
 /**

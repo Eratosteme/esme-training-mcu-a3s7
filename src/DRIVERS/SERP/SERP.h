@@ -1,11 +1,32 @@
-/* 
- * File:   SERP.h
- * Author: Esme Sudria
+/**
+ ***********************************************************************************************************************
+ * Company: Esme Sudria
+ * Project: Projet Esme
+ *
+ ***********************************************************************************************************************
+ * @file      SERP.h
+ *
+ * @author    Thomas BOUBENNEC
+ * @date      Wednesday, November 21, 2025.
+ *
+ * @version   0.0.0
+ *
+ * @brief     Main application
+ * @details   Handle the current state of the application
+ *
+ * @remark    Coding Language: C
+ *
+ * @copyright Copyright (c) 2024 This software is used for education proposal
+ *
+ ***********************************************************************************************************************
  */
 
 #ifndef SERP_H
 #define	SERP_H
 
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
 #include <stdint.h>
 #include <stdbool.h>
 #include "Common.h" // Pour les types standards
@@ -14,12 +35,19 @@
 extern "C" {
 #endif
 
-/* CONSTANTES DU PROTOCOLE (Page 56) */
+/**********************************************************************************************************************/
+/* CONSTANTS, MACROS                                                                                                  */
+/**********************************************************************************************************************/
+/**
+ * @brief CONSTANTES DU PROTOCOLE (Page 56)
+ */
 #define SERP_START_BYTE     0x6F
 #define SERP_STOP_BYTE      0x65
 #define SERP_ESCAPE_BYTE    0x64
 
-/* ID DES MESSAGES (Page 61) */
+/**
+ * @brief ID DES MESSAGES (Page 61)
+ */
 #define SERP_ID_RX_START_MEASURE    17  // IHM -> MCU
 #define SERP_ID_RX_STOP_MEASURE     18  // IHM -> MCU
 
@@ -27,7 +55,12 @@ extern "C" {
 #define SERP_ID_TX_LIVE_SIGN        19  // MCU -> IHM
 #define SERP_ID_TX_CUSTOM_MSG       20  // MCU -> IHM
 
-/* TYPES */
+/**********************************************************************************************************************/
+/* TYPES                                                                                                              */
+/**********************************************************************************************************************/
+/**
+ * @brief return status used by the function of the SERP module
+ */
 typedef enum
 {
     SERP_eSTATUS_OK = 0,
@@ -35,8 +68,9 @@ typedef enum
     SERP_eSTATUS_ERR_DATA_TOO_LONG
 } SERP_enuStatus;
 
-/* PROTOTYPES PUBLICS */
-
+/**********************************************************************************************************************/
+/* PUBLIC FUNCTION PROTOTYPES                                                                                         */
+/**********************************************************************************************************************/
 /**
  * @brief Initialise le driver SERP (et l'EUSART sous-jacent)
  */

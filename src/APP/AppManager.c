@@ -1,8 +1,29 @@
-/* 
- * File:     AppManager.c
- * Author:   Esme Sudria
+/**
+ ***********************************************************************************************************************
+ * Company: Esme Sudria
+ * Project: Projet Esme
+ *
+ ***********************************************************************************************************************
+ * @file      AppManager.h
+ *
+ * @author    Marceau PERRIN
+ * @date      Wednesday, November 21, 2025.
+ *
+ * @version   0.0.0
+ *
+ * @brief     Main application
+ * @details   Handle the current state of the application
+ *
+ * @remark    Coding Language: C
+ *
+ * @copyright Copyright (c) 2024 This software is used for education proposal
+ *
+ ***********************************************************************************************************************
  */
 
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
 #include "AppManager.h"
 #include <stdio.h>
 #include <stdlib.h> // pour abs()
@@ -12,18 +33,34 @@
 #include "MCP9700.h" // Inclusion du driver
 #include "SERP.h"
 
+/**********************************************************************************************************************/
+/* PRIVATE VARIABLES                                                                                                  */
+/**********************************************************************************************************************/
+/**
+ * @brief a global variable to store the current state of the App
+ */
 static AppManager_appState currentState = AppManager_APPSTATUS_INIT;
+/**
+ * @brief a global variable to store if a button has been pressed
+ */
 static volatile bool buttonClicked = false;
 
-/* Prototypes */
+/**********************************************************************************************************************/
+/* PRIVATE FUNCTIONS PROTOTYPES                                                                                       */
+/**********************************************************************************************************************/
+
 static void AppManager_modeNormal(void);
 static void AppManager_modeBlink(void);
 static void AppManager_modeTemperature(void);
 static void AppManager_modeBlinkTemp(void);
 static void AppManager_modeSleep(void);
 
-/* Fonctions */
-
+/**********************************************************************************************************************/
+/* PRIVATE FUNCTION DEFINITIONS                                                                                       */
+/**********************************************************************************************************************/
+/**
+ * @brief Function called by AppManager in normal mode, doesn't do anything
+ */
 static void AppManager_modeNormal(void)
 {
   GPIO_setGpioHigh(); 
@@ -31,6 +68,9 @@ static void AppManager_modeNormal(void)
   __delay_ms(500);
 }
 
+/**
+ * @brief Function called by AppManager in blink mode, blink the led
+ */
 static void AppManager_modeBlink(void)
 {
   static bool led = false;
@@ -40,6 +80,10 @@ static void AppManager_modeBlink(void)
   __delay_ms(500);
 }
 
+/**
+ * @brief Function called by AppManager in Temperature mode, get the temperature
+ * and display it both on the LCD and using SERP
+ */
 static void AppManager_modeTemperature(void)
 {
   // Lecture capteur
@@ -54,6 +98,10 @@ static void AppManager_modeTemperature(void)
   __delay_ms(500);
 }
 
+/**
+ * @brief Function called by AppManager in Temperature mode, get the temperature
+ * and display it both on the LCD and using SERP while blinking
+ */
 static void AppManager_modeBlinkTemp(void)
 {
   static bool led = false;
@@ -70,6 +118,9 @@ static void AppManager_modeBlinkTemp(void)
   __delay_ms(500);
 }
 
+/**
+ * @brief make the pic sleep until next interrupt
+ */
 static void AppManager_modeSleep(void)
 {
   CMN_systemPrintf("State: SLEEP (Press Btn to Wake)\r\n");
@@ -78,13 +129,25 @@ static void AppManager_modeSleep(void)
   __delay_ms(100);
 }
 
-/* Publiques */
-
+/**********************************************************************************************************************/
+/* PUBLIC FUNCTION DEFINITIONS                                                                                        */
+/**********************************************************************************************************************/
 void AppManager_btnAppCallBack(void)
 {
   buttonClicked = true;
   uint8_t myMsg[] = "Hello World";
   SERP_enuSendMessage(SERP_ID_TX_CUSTOM_MSG, myMsg, 11); 
+}
+
+AppManager_status AppManager_init(void){
+    AppManager_status ret =  AppManager_eSTATUS_OK;
+    GPIO_status status; 
+    status = GPIO_registerBtnCallback(AppManager_btnAppCallBack);
+    if (status != GPIO_OK)
+    {
+        ret = AppManager_eSTATUS_ptrERROR;
+    }
+    return ret;
 }
 
 AppManager_status AppManager_run(void)

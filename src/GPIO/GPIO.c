@@ -12,32 +12,54 @@
  * @copyright Copyright (c) 2025 This software is used for education proposal
  */
 
-/* INCLUDE FILES */
+/**********************************************************************************************************************/
+/* INCLUDE FILES                                                                                                      */
+/**********************************************************************************************************************/
+
 #include <xc.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include "GPIO.h"
 #include "ISR.h"
 
-/* CONFIGURATION BITS */
+/**********************************************************************************************************************/
+/* CONFIGURATION BITS */                                                                                                 
+/**********************************************************************************************************************/
+
 #pragma config WDTE = OFF       /* disable Watchdog */
 #pragma config LVP = ON         /* Low voltage programming enabled */
 
-/* CONSTANTS MACROS */
+/**********************************************************************************************************************/
+/* CONSTANTS, MACROS                                                                                                  */
+/**********************************************************************************************************************/
+
 #define INPUT 1
 #define OUTPUT 0
 #define DISABLED 0
 #define ENABLED 1
 /* TYPES */
 
-/* PRIVATE VARIABLES */
-//GPIO_status GPIO_returnCode = GPIO_OK;
+/**********************************************************************************************************************/
+/* PRIVATE VARIABLES                                                                                                  */
+/**********************************************************************************************************************/
+/**
+ * @brief A placeholder for the callback function of AppManager :
+ *  AppManager_btnAppCallBack(void)
+ */
 static GPIO_btnAppCallBackType GPIO_btnAppCallBack        = NULL;
 
-/* PRIVATE FUNCTION PROTOTYPES */
+/**********************************************************************************************************************/
+/* PRIVATE FUNCTIONS PROTOTYPES                                                                                       */
+/**********************************************************************************************************************/
+/**
+ * @brief a function called by ISR that will call AppManager_btnAppCallBack(void)
+ * if it's the good interupt
+ */
 bool GPIO_BtnIsrCallBck(void);
 
-/* PRIVATE FUNCTION DEFINITIONS */
+/**********************************************************************************************************************/
+/* PRIVATE FUNCTION DEFINITIONS                                                                                       */
+/**********************************************************************************************************************/
 bool GPIO_BtnIsrCallBck(void)
 {
   // check if the interrupt is from button at pin B4 and falling-edge
@@ -54,7 +76,10 @@ bool GPIO_BtnIsrCallBck(void)
   return false;
 }
 
-/* PUBLIC FUNCTION DEFINITIONS */
+/**********************************************************************************************************************/
+/* PUBLIC FUNCTION DEFINITIONS                                                                                        */
+/**********************************************************************************************************************/
+
 GPIO_status GPIO_registerBtnCallback(GPIO_btnAppCallBackType callback)
 {
   GPIO_status status = GPIO_OK;
