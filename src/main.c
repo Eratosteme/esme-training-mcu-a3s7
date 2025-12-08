@@ -103,6 +103,7 @@ void main(void)
   /*********************************/
   // Add your initialization function here for the application modules...
   //GPIO_registerBtnCallback(AppManager_btnAppCallBack);
+  AppManager_init();
   
   CMN_vidEndInit();
   

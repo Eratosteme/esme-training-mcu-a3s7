@@ -63,8 +63,25 @@ static void AppManager_modeSleep(void);
  */
 static void AppManager_modeNormal(void)
 {
-  GPIO_setGpioHigh(); 
+  /*GPIO_setGpioHigh(); // AppManager_Normal replaced by blink temp mode
   CMN_systemPrintf("State: NORMAL\r\n");
+  __delay_ms(500);*/
+  // Lecture capteur
+  int16_t temp = MCP9700_GetDeciCelsius();
+  
+  static bool led = false;
+  led ? GPIO_setGpioHigh() : GPIO_setGpioLow();
+  led = !led;
+  
+  if(temp == -9999) {
+      CMN_systemPrintf("Temp: ERROR (ADC Timeout)\r\n");
+  } else {
+      // Affichage avec virgule (division entière / 10 et modulo % 10)
+      CMN_systemPrintf("Temp: %d.%d C\r\n", (temp / 10), abs(temp % 10));
+      char myMsg[12];
+      sprintf(myMsg, "%11d", temp);
+      SERP_enuSendMessage(SERP_ID_TX_CUSTOM_MSG, (uint8_t*)myMsg, 11);
+  }
   __delay_ms(500);
 }
 
